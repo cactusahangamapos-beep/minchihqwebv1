@@ -47,15 +47,15 @@ export default function Pro() {
   return (
     <>
       <Seo
-        title="Minchi Pro | Professional Services & Collaboration"
-        description="Minchi Pro connects independent accountants, auditors, tax, legal, HR and advisory professionals with businesses — organised records, agreed access, better work."
+        title="Minchi Pro | Connecting Professionals With Clients"
+        description="Minchi Pro connects individuals and businesses with accountants, bookkeepers, tax, audit and advisory professionals — and gives professionals a platform to serve their clients."
         path="/pro"
         structuredData={[
           ...baseSchemas(),
           webPageSchema(
-            'Minchi Pro | Professional Services & Collaboration',
+            'Minchi Pro | Connecting Professionals With Clients',
             '/pro',
-            'Connect with independent accountants, auditors, tax, legal, HR and advisory specialists working from organised records.'
+            'Minchi Pro connects individuals and businesses with qualified professionals, and helps professionals serve their clients.'
           ),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -64,9 +64,9 @@ export default function Pro() {
         ]}
       />
       <PageHero
-        eyebrow="Minchi Pro"
-        title={<>Leverage Minchi. Focus on your craft.</>}
-        subtitle="Minchi keeps business information organised — so accountants, auditors, tax consultants, HR consultants, lawyers and advisors can work with clean, structured records from day one."
+        eyebrow="Minchi Pro — professional connections"
+        title={<>Leverage Minchi. <span className="gradient-brand-text">Focus on your craft.</span></>}
+        subtitle="Minchi Pro connects individuals and businesses with professionals — and gives professionals a platform to receive invitations, review authorized information, submit proposals and manage client engagements."
         cta={{ label: 'Partner With Us', to: '/contact' }}
       >
         <Reveal delay={4}>

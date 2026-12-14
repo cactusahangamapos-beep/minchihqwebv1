@@ -171,9 +171,9 @@ export default function Apps() {
         ]}
       />
       <PageHero
-        eyebrow="Minchi Apps"
-        title={<>Your entire business. One complete solution.</>}
-        subtitle="Manage sales, stock, bills, assets, staff and more. Everything your business needs, including POS, in one connected system."
+        eyebrow="Minchi Apps — optional applications"
+        title={<>Your entire business. <span className="gradient-brand-text">One complete solution.</span></>}
+        subtitle="Optional applications that extend the Minchi ecosystem — capture specific business activities like foods, staff, stock, bills, stays and events. Not required to use Minchi Business."
         cta={{ label: "Talk to Our Team", to: '/contact' }}
       >
         <Reveal delay={5}>

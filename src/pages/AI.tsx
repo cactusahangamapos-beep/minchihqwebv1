@@ -102,8 +102,8 @@ export default function AI() {
   return (
     <>
       <Seo
-        title="Minchi AI | Intelligent Business Insights"
-        description="Minchi AI analyses your organised business information — ask natural-language questions, get summaries, spot trends and compare performance across periods and locations."
+        title="Minchi AI | Intelligence Supporting Minchi Business"
+        description="Minchi AI supports and enhances Minchi Business — reading documents, preparing records, highlighting what needs attention and helping you understand your information."
         path="/ai"
         structuredData={[
           ...baseSchemas(),
@@ -119,9 +119,9 @@ export default function AI() {
         ]}
       />
       <PageHero
-        eyebrow="Minchi AI"
-        title={<>Ask your business. Get answers.</>}
-        subtitle="Minchi AI analyses your organised business data and helps you make decisions — through natural-language chat, instant summaries and intelligent insights."
+        eyebrow="Minchi AI — supporting Minchi Business"
+        title={<>Ask your business. <span className="gradient-brand-text">Get answers.</span></>}
+        subtitle="Minchi AI supports and enhances Minchi Business — helping you work with information more efficiently through reading, preparing, reviewing and understanding your records."
         cta={{ label: 'Talk to Our Team', to: '/contact' }}
       >
         <Reveal delay={4}>

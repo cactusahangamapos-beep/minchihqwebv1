@@ -41,15 +41,15 @@ export default function Business() {
   return (
     <>
       <Seo
-        title="Minchi Business | Managed Business Information Services"
-        description="A dedicated Minchi team collects, organises and reports your business information — working alongside your existing team, systems and professionals — so you stay informed and in control."
+        title="Minchi Business | The Core Product for Managing Your Business"
+        description="Minchi Business is the core product — a connected environment to organize information, manage business needs, gain insights and prepare for what's next. For individuals, businesses and professionals."
         path="/business"
         structuredData={[
           ...baseSchemas(),
           webPageSchema(
-            'Minchi Business | Managed Business Information Services',
+            'Minchi Business | The Core Product for Managing Your Business',
             '/business',
-            'A dedicated team that collects, organises and reports your business information so you stay informed and in control.'
+            'A connected environment to organize information, manage business needs, gain insights and prepare for what\'s next.'
           ),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -58,9 +58,9 @@ export default function Business() {
         ]}
       />
       <PageHero
-        eyebrow="Minchi Business"
-        title={<>Your business information. Taken care of.</>}
-        subtitle="We collect, extract, process and organise your business information, delivering structured records and reports that help you stay informed and in control."
+        eyebrow="Minchi Business — the core product"
+        title={<>Your business information. <span className="gradient-brand-text">Taken care of.</span></>}
+        subtitle="A connected environment to organize and manage your business information, activities, records and needs — helping you gain organization, control, clarity and readiness."
         cta={{ label: "Talk to Our Team", to: '/contact' }}
       >
         <Reveal delay={4}>
@@ -144,16 +144,16 @@ export default function Business() {
           <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] items-start">
             <div>
               <Reveal>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Scope</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">What you gain</span>
               </Reveal>
               <Reveal delay={1}>
                 <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                  What we help organise.
+                  What it helps you manage.
                 </h2>
               </Reveal>
               <Reveal delay={2}>
                 <p className="mt-5 text-navy-500 leading-relaxed">
-                  The scope of services is agreed according to each business's requirements. These are the areas Minchi Business can support.
+                  The scope of what Minchi Business manages is agreed according to each business's requirements. These are the areas it can support.
                 </p>
               </Reveal>
             </div>
