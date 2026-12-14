@@ -57,19 +57,19 @@ export default function HeroDashboard() {
       </FloatCard>
 
       <FloatCard className="absolute -bottom-6 left-6 w-44 animate-float-medium lg:left-14 lg:w-56" label="Records">
-        <ListRow name="Coastal Foods — 88" meta="Sales · 12 Jun" status="Complete" tone="good" />
+        <ListRow name="Txn #1042 — POS sale" meta="Sales · 12 Jun" status="Posted" tone="good" />
         <div className="mt-1.5">
-          <ListRow name="Equipment repair" meta="Bills · needs info" status="Review" tone="warn" />
+          <ListRow name="Txn #1045 — fuel" meta="Purchase · needs info" status="Review" tone="warn" />
         </div>
       </FloatCard>
 
-      <FloatCard className="absolute -bottom-8 right-4 w-40 animate-float-slow lg:-right-10 lg:w-52" label="Match & Accounts">
+      <FloatCard className="absolute -bottom-8 right-4 w-40 animate-float-slow lg:-right-10 lg:w-52" label="Match — Reconciliation">
         <div className="flex items-center justify-between">
-          <p className="text-[8px] font-semibold text-navy-500">Matched this month</p>
+          <p className="text-[8px] font-semibold text-navy-500">Statement lines matched</p>
           <p className="text-[10px] font-bold gradient-brand-text">94%</p>
         </div>
         <div className="mt-1.5">
-          <ProgressBar pct={94} label="212 of 226 records" />
+          <ProgressBar pct={94} label="212 of 226 lines" />
         </div>
       </FloatCard>
     </div>

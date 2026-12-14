@@ -105,19 +105,19 @@ const modules = [
   {
     name: 'Records',
     caption: 'Keep your information organized.',
-    body: 'Organized records with search, filters, categories, statuses and full record details.',
+    body: 'Every business transaction — organized with search, filters, categories, statuses and full details.',
     Screen: RecordsScreen,
   },
   {
     name: 'Match',
-    caption: 'Connect information and identify differences.',
-    body: 'Match records and transactions, see unmatched items and review discrepancies side by side.',
+    caption: 'Reconcile your bank statements.',
+    body: 'Match bank statement lines against your transactions, see unmatched items and review differences.',
     Screen: MatchScreen,
   },
   {
     name: 'Accounts',
     caption: 'Understand your financial information.',
-    body: 'Account overview, financial activity, transaction lists and balances where supported.',
+    body: 'Bank, petty cash, wallet and other accounts — activity, transaction lists and balances where supported.',
     Screen: AccountsScreen,
   },
   {

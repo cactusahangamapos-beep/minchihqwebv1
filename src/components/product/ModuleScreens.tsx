@@ -53,17 +53,17 @@ export function RecordsScreen() {
     <Screen title="Records" active="Records">
       <div className="flex items-center gap-2">
         <div className="flex h-6 flex-1 items-center rounded-lg bg-white px-2.5 ring-1 ring-navy-100">
-          <span className="text-[9px] text-navy-300">Search records…</span>
+          <span className="text-[9px] text-navy-300">Search transactions…</span>
         </div>
         <span className="rounded-full bg-navy-800 px-2.5 py-1 text-[8px] font-semibold text-white">All</span>
         <span className="rounded-full bg-white px-2.5 py-1 text-[8px] font-medium text-navy-500 ring-1 ring-navy-100">Sales</span>
-        <span className="hidden rounded-full bg-white px-2.5 py-1 text-[8px] font-medium text-navy-500 ring-1 ring-navy-100 sm:block">Bills</span>
+        <span className="hidden rounded-full bg-white px-2.5 py-1 text-[8px] font-medium text-navy-500 ring-1 ring-navy-100 sm:block">Purchases</span>
       </div>
       <div className="mt-2 space-y-1.5">
-        <ListRow name="Coastal Foods — order 88" meta="Sales · 12 Jun" status="Complete" tone="good" />
-        <ListRow name="Utility bill — June" meta="Bills · 14 Jun" status="Complete" tone="good" />
-        <ListRow name="Delivery fee" meta="Sales · 15 Jun" status="Draft" />
-        <ListRow name="Equipment repair" meta="Bills · 16 Jun" status="Needs info" tone="warn" />
+        <ListRow name="Txn #1042 — POS sale" meta="Sales · 12 Jun · 46,800" status="Posted" tone="good" />
+        <ListRow name="Txn #1043 — Card payment" meta="Sales · 13 Jun · 12,500" status="Posted" tone="good" />
+        <ListRow name="Txn #1044 — Coffee beans order" meta="Purchase · 14 Jun · 78,200" status="Pending" />
+        <ListRow name="Txn #1045 — Delivery fuel" meta="Purchase · 15 Jun · 6,400" status="Needs info" tone="warn" />
       </div>
     </Screen>
   );
@@ -72,35 +72,59 @@ export function RecordsScreen() {
 export function MatchScreen() {
   return (
     <Screen title="Match" active="Match">
-      <div className="grid grid-cols-3 gap-2">
-        <StatCard label="Matched" value="212" delta="94% of records" />
-        <StatCard label="Unmatched" value="9" delta="review suggested" positive={false} />
-        <StatCard label="Differences" value="3" delta="small amounts" positive={false} />
+      <div className="flex items-center justify-between">
+        <p className="text-[9px] font-semibold text-navy-800">Bank statement — June</p>
+        <span className="rounded-full bg-navy-50 px-2 py-0.5 text-[8px] font-medium text-navy-500">Reconciliation</span>
+      </div>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        <StatCard label="Statement lines" value="226" delta="this month" />
+        <StatCard label="Matched" value="212" delta="94% reconciled" />
+        <StatCard label="Unmatched" value="14" delta="review needed" positive={false} />
       </div>
       <div className="mt-2 space-y-1.5">
-        <ListRow name="Bank payment — 320" meta="Bank line · matches bill #882" status="Matched" tone="good" />
-        <ListRow name="Card charge — 118" meta="Card line · no record found" status="Unmatched" tone="warn" />
-        <ListRow name="Transfer — 0642" meta="Amount differs by 1,200" status="Difference" tone="warn" />
+        <ListRow name="Line 118 — POS deposit" meta="Matches Txn #1042 · 46,800" status="Matched" tone="good" />
+        <ListRow name="Line 119 — Card settlement" meta="Matches Txn #1043 · 12,500" status="Matched" tone="good" />
+        <ListRow name="Line 120 — Unknown debit" meta="No transaction found · 9,750" status="Unmatched" tone="warn" />
+        <ListRow name="Line 121 — Supplier transfer" meta="Differs from Txn #1044 by 1,200" status="Difference" tone="warn" />
       </div>
     </Screen>
   );
 }
 
 export function AccountsScreen() {
+  const accounts = [
+    { name: 'Business bank', meta: 'Main account · 1,180,000', tone: 'good' as const, active: true },
+    { name: 'Petty cash', meta: 'On hand · 42,500', tone: 'neutral' as const, active: false },
+    { name: 'Mobile wallet', meta: 'E-wallet · 96,300', tone: 'neutral' as const, active: false },
+  ];
   return (
     <Screen title="Accounts" active="Accounts">
       <div className="grid grid-cols-3 gap-2">
-        <StatCard label="This month in" value="4.2M" delta="+8% vs May" />
-        <StatCard label="This month out" value="2.8M" delta="+3% vs May" positive={false} />
-        <StatCard label="Open balance" value="1.4M" delta="stable" />
+        {accounts.map((a) => (
+          <div
+            key={a.name}
+            className={`rounded-xl p-3 ring-1 ${
+              a.active ? 'bg-navy-800 ring-navy-800' : 'bg-white ring-navy-100'
+            }`}
+          >
+            <p className={`text-[8px] font-semibold uppercase tracking-wider ${a.active ? 'text-navy-300' : 'text-navy-300'}`}>
+              {a.name}
+            </p>
+            <p className={`mt-1 truncate text-[11px] font-bold ${a.active ? 'text-white' : 'text-navy-800'}`}>
+              {a.meta}
+            </p>
+          </div>
+        ))}
       </div>
       <Card className="mt-2 p-3">
         <div className="flex items-center justify-between">
-          <p className="text-[9px] font-semibold text-navy-800">Transaction activity</p>
+          <p className="text-[9px] font-semibold text-navy-800">Business bank — transactions</p>
           <span className="rounded-full bg-navy-50 px-2 py-0.5 text-[8px] font-medium text-navy-500">Jun</span>
         </div>
-        <div className="mt-2 h-20">
-          <BarChart bars={[45, 30, 60, 40, 75, 55, 90]} highlight={6} />
+        <div className="mt-2 space-y-1.5">
+          <ListRow name="POS deposit" meta="12 Jun · in · 46,800" status="Posted" tone="good" />
+          <ListRow name="Supplier payment" meta="14 Jun · out · 78,200" status="Posted" tone="good" />
+          <ListRow name="Utilities transfer" meta="15 Jun · out · 12,000" status="Pending" />
         </div>
       </Card>
     </Screen>
