@@ -41,15 +41,15 @@ export default function Business() {
   return (
     <>
       <Seo
-        title="Minchi Business | Organize, Maintain, Understand and Share Your Business Information"
-        description="Minchi Business is a data-management platform that helps individuals and businesses collect, organize, maintain, understand and share their information with the professionals they trust — adapting to the way they already work."
+        title="Minchi Business | Managed Business Information Services"
+        description="A dedicated Minchi team collects, organises and reports your business information — working alongside your existing team, systems and professionals — so you stay informed and in control."
         path="/business"
         structuredData={[
           ...baseSchemas(),
           webPageSchema(
-            'Minchi Business',
+            'Minchi Business | Managed Business Information Services',
             '/business',
-            'Organize, maintain, understand and share your business information — with the systems and professionals you already trust.'
+            'A dedicated team that collects, organises and reports your business information so you stay informed and in control.'
           ),
           breadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -59,8 +59,8 @@ export default function Business() {
       />
       <PageHero
         eyebrow="Minchi Business"
-        title={<>Your business. Your way. <span className="gradient-brand-text">We'll adapt to you.</span></>}
-        subtitle="A data-management platform that helps you collect, organize, maintain, understand and share your business information — using your existing systems, at your own pace, with the professionals you already trust."
+        title={<>Your business information. Taken care of.</>}
+        subtitle="We collect, extract, process and organise your business information, delivering structured records and reports that help you stay informed and in control."
         cta={{ label: "Talk to Our Team", to: '/contact' }}
       >
         <Reveal delay={4}>
@@ -70,21 +70,21 @@ export default function Business() {
         </Reveal>
       </PageHero>
 
-      {/* ===== Keep what works ===== */}
+      {/* ===== Keep your team ===== */}
       <section className="relative py-24 lg:py-32 bg-navy-50/40">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Minchi adapts to you</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Already have a team? Keep them.</span>
             </Reveal>
             <Reveal delay={1}>
               <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                Keep what works. Bring everything together.
+                We work alongside your existing team.
               </h2>
             </Reveal>
             <Reveal delay={2}>
               <p className="mt-6 text-lg text-navy-500 leading-relaxed">
-                You don't need to replace your systems, your employees or your professionals. Minchi organizes information from your existing setup and makes it easier to access, understand and share.
+                You don't need to replace your employees, managers, systems or external professionals. Minchi works with your existing setup and helps keep business information organised.
               </p>
             </Reveal>
           </div>
@@ -110,21 +110,21 @@ export default function Business() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">What you can do</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">What we do</span>
             </Reveal>
             <Reveal delay={1}>
               <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                From scattered records to organized information.
+                From daily business activity to organised information.
               </h2>
             </Reveal>
           </div>
 
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { num: '01', title: 'Collect', body: 'Bring business data, documents and records together from your existing systems and files.' },
-              { num: '02', title: 'Organize', body: 'Structure and classify your information so it is easier to access and maintain.' },
-              { num: '03', title: 'Understand', body: 'Turn organized information into reports, summaries and insight — supported by intelligent assistance.' },
-              { num: '04', title: 'Share', body: 'Share relevant information with the professionals you work with, under your control and with your authorization.' },
+              { num: '01', title: 'Gather', body: 'Collect business data, documents, records and operational information from the business.' },
+              { num: '02', title: 'Extract', body: 'Extract relevant information from documents, systems and business records.' },
+              { num: '03', title: 'Process', body: 'Organise, classify, verify and maintain business information using Minchi technology and our operational team.' },
+              { num: '04', title: 'Report', body: 'Provide structured records, summaries and reports that help business owners and authorised professionals understand business activities.' },
             ].map((s, i) => (
               <Reveal key={s.num} delay={(i + 1) as 1 | 2 | 3 | 4 | 5}>
                 <div className="border-t border-navy-100 pt-5">
@@ -144,16 +144,16 @@ export default function Business() {
           <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] items-start">
             <div>
               <Reveal>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">What it helps you manage</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Scope</span>
               </Reveal>
               <Reveal delay={1}>
                 <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                  What it helps you manage.
+                  What we help organise.
                 </h2>
               </Reveal>
               <Reveal delay={2}>
                 <p className="mt-5 text-navy-500 leading-relaxed">
-                  The scope of what Minchi Business manages is agreed according to each business's requirements. These are the areas it can support.
+                  The scope of services is agreed according to each business's requirements. These are the areas Minchi Business can support.
                 </p>
               </Reveal>
             </div>
@@ -179,20 +179,20 @@ export default function Business() {
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-300">Getting started</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-300">How it works</span>
             </Reveal>
             <Reveal delay={1}>
               <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-white">
-                Start with what you already have.
+                Three simple steps.
               </h2>
             </Reveal>
           </div>
 
           <div className="mt-14 grid gap-8 lg:grid-cols-3">
             {[
-              { num: '01', title: 'Bring it together', body: 'Start with the information you already have — existing records, documents and systems.' },
-              { num: '02', title: 'Organize your way', body: 'Structure your information at your own pace. There is no requirement to update everything in real time.' },
-              { num: '03', title: 'Grow from there', body: 'Build your information environment over time — understanding more, sharing more, preparing better.' },
+              { num: '01', title: 'Understand', body: 'We learn about your business, existing systems, information sources and reporting requirements.' },
+              { num: '02', title: 'Connect', body: 'We establish the agreed information collection and processing workflows with your team and existing systems.' },
+              { num: '03', title: 'Deliver', body: 'We maintain organised business information and provide reports and visibility according to the agreed service.' },
             ].map((s, i) => (
               <Reveal key={s.num} delay={(i + 1) as 1 | 2 | 3}>
                 <div className="relative">
@@ -221,7 +221,7 @@ export default function Business() {
           </Reveal>
           <Reveal delay={1}>
             <p className="mt-6 text-lg text-navy-500 max-w-2xl mx-auto">
-              Spend less time chasing scattered information — and more time running your business, your way.
+              Let Minchi take care of the information processes behind your business.
             </p>
           </Reveal>
           <Reveal delay={2}>

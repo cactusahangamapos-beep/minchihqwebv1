@@ -10,14 +10,16 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: 'Solutions',
     links: [
       { label: 'Minchi Business', to: '/business' },
+      { label: 'Minchi Apps', to: '/apps' },
       { label: 'Minchi AI', to: '/ai' },
+      { label: 'Minchi IoT', to: '/iot' },
+      { label: 'Minchi Pro', to: '/pro' },
     ],
   },
   {
     title: 'Discover',
     links: [
-      { label: 'Individuals & Businesses', to: '/who-we-serve/individuals-businesses' },
-      { label: 'Professionals', to: '/who-we-serve/professionals' },
+      { label: 'Who We Serve', to: '/serve' },
       { label: 'How It Works', to: '/how-it-works' },
     ],
   },

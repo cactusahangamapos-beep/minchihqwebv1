@@ -1,11 +1,14 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, ChevronDown, Building2, Sparkles, Users, Compass, HelpCircle, Info, Briefcase, Mail } from 'lucide-react';
+import { Menu, X, ArrowRight, ChevronDown, LayoutGrid, Building2, Sparkles, BadgeCheck, RadioTower, Users, Compass, HelpCircle, Info, Briefcase, Mail } from 'lucide-react';
 import Logo from './Logo';
 
 const solutions = [
-  { label: 'Minchi Business', to: '/business', icon: Building2, desc: 'Organize, maintain, understand, share' },
-  { label: 'Minchi AI', to: '/ai', icon: Sparkles, desc: 'Intelligence that supports your work' },
+  { label: 'Minchi Apps', to: '/apps', icon: LayoutGrid, desc: 'You manage your business' },
+  { label: 'Minchi Business', to: '/business', icon: Building2, desc: 'We manage your information' },
+  { label: 'Minchi AI', to: '/ai', icon: Sparkles, desc: 'Ask your business. Get answers.' },
+  { label: 'Minchi IoT', to: '/iot', icon: RadioTower, desc: 'Sensors, savings & smart service' },
+  { label: 'Minchi Pro', to: '/pro', icon: BadgeCheck, desc: 'Professionals, connected' },
 ];
 
 interface NavGroup {
@@ -17,11 +20,10 @@ interface NavGroup {
 const groups: NavGroup[] = [
   {
     label: 'Discover',
-    paths: ['/who-we-serve', '/serve', '/how-it-works'],
+    paths: ['/serve', '/how-it-works'],
     items: [
-      { label: 'Individuals & Businesses', to: '/who-we-serve/individuals-businesses', icon: Users, desc: 'Your information, organized your way' },
-      { label: 'Professionals', to: '/who-we-serve/professionals', icon: Briefcase, desc: 'Better-organized client collaboration' },
-      { label: 'How It Works', to: '/how-it-works', icon: Compass, desc: 'Organize, maintain, understand, share' },
+      { label: 'Who We Serve', to: '/serve', icon: Users, desc: 'Six segments, one better way' },
+      { label: 'How It Works', to: '/how-it-works', icon: Compass, desc: 'From records to results' },
     ],
   },
   {
@@ -178,7 +180,7 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const isSolutionsActive = ['/business', '/ai'].some((p) =>
+  const isSolutionsActive = ['/apps', '/business', '/ai', '/iot', '/pro'].some((p) =>
     location.pathname.startsWith(p)
   );
 

@@ -102,8 +102,8 @@ export default function AI() {
   return (
     <>
       <Seo
-        title="Minchi AI | Intelligence Supporting Minchi Business"
-        description="Minchi AI supports and enhances Minchi Business — reading documents, preparing records, highlighting what needs attention and helping you understand your information."
+        title="Minchi AI | Intelligent Business Insights"
+        description="Minchi AI analyses your organised business information — ask natural-language questions, get summaries, spot trends and compare performance across periods and locations."
         path="/ai"
         structuredData={[
           ...baseSchemas(),
@@ -119,9 +119,9 @@ export default function AI() {
         ]}
       />
       <PageHero
-        eyebrow="Minchi AI — supporting Minchi Business"
-        title={<>Ask your business. <span className="gradient-brand-text">Get answers.</span></>}
-        subtitle="Minchi AI supports and enhances Minchi Business — helping you work with information more efficiently through reading, preparing, reviewing and understanding your records."
+        eyebrow="Minchi AI"
+        title={<>Ask your business. Get answers.</>}
+        subtitle="Minchi AI analyses your organised business data and helps you make decisions — through natural-language chat, instant summaries and intelligent insights."
         cta={{ label: 'Talk to Our Team', to: '/contact' }}
       >
         <Reveal delay={4}>
@@ -280,7 +280,7 @@ export default function AI() {
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-semibold text-navy-800">Analysis on organised data.</h3>
                 <p className="mt-3 text-navy-500 leading-relaxed">
-                  Business owners and decision makers use Minchi AI to make sense of the information they have organized — turning records into answers.
+                  Business owners and decision makers use Minchi AI to analyse the information our team has already organised — turning records into answers.
                 </p>
                 <Link to="/business" className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3">
                   Explore Minchi Business
@@ -294,14 +294,14 @@ export default function AI() {
                 <div className="relative">
                   <div className="flex items-center gap-2.5">
                     <Briefcase className="h-4 w-4 text-brand-yellow" />
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-300">Shared with professionals</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-300">Minchi Pro</span>
                   </div>
-                  <h3 className="mt-4 font-display text-2xl font-semibold text-white">Cleaner information, better collaboration.</h3>
+                  <h3 className="mt-4 font-display text-2xl font-semibold text-white">Assisted professional work.</h3>
                   <p className="mt-3 text-navy-200 leading-relaxed">
-                    When you share organized information with the professionals you trust, prepared summaries and flagged gaps make collaboration smoother — under your control, with your authorization.
+                    Professionals use Minchi AI to query client data, surface anomalies and prepare summaries — accelerating audit, tax and advisory work.
                   </p>
-                  <Link to="/who-we-serve/professionals" className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-all duration-300 hover:gap-3">
-                    How collaboration works
+                  <Link to="/pro" className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-all duration-300 hover:gap-3">
+                    Explore Minchi Pro
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>

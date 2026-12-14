@@ -10,16 +10,16 @@ import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
 const values = [
   {
-    title: 'Adapts to you',
-    body: 'Different people work differently. Some use established systems, some manage information manually, and others work closely with professionals. Minchi adapts — it does not force one way of working.',
+    title: 'Technology-enabled',
+    body: 'Proprietary technology sits at the core of everything we do — from gathering information to delivering organised records and reports.',
   },
   {
-    title: 'Structure and intelligence',
-    body: 'Minchi brings structure and intelligent assistance to the information you already have — making it easier to organize, understand and share.',
+    title: 'People-powered',
+    body: 'A dedicated operational team works alongside the technology, handling the processes that require human judgement and care.',
   },
   {
-    title: 'Your information, your control',
-    body: 'You decide how to manage your information, at your own pace, and share it with the professionals you trust — under your control.',
+    title: 'Business-focused',
+    body: 'We exist to help businesses stay informed and in control, so owners can spend more time running their business and less time managing information.',
   },
 ];
 
@@ -176,9 +176,9 @@ export default function About() {
         ]}
       />
       <PageHero
-        eyebrow="About Minchi HQ"
-        title={<>We don't force you to change how you work. <span className="gradient-brand-text">We help you make it work better.</span></>}
-        subtitle="Minchi HQ exists to make information easier to manage and more useful to the people and businesses who depend on it."
+        eyebrow="About Minchi"
+        title={<>Technology and professional services, working together.</>}
+        subtitle="Minchi combines technology and professional services to help businesses manage information and operations more effectively."
       >
         <Reveal delay={4}>
           <div className="mt-0 max-w-none">
