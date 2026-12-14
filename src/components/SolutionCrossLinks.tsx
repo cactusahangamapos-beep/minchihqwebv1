@@ -6,30 +6,13 @@ const items = [
   {
     to: '/business',
     name: 'Minchi Business',
-    desc: 'A dedicated team managing your business information — records, reports and visibility.',
+    desc: 'Organize, maintain, understand and share your business information — in one place.',
     dark: false,
-  },
-  {
-    to: '/apps',
-    name: 'Minchi Apps',
-    desc: 'Complete business apps, including POS, for your own team to run daily operations.',
   },
   {
     to: '/ai',
     name: 'Minchi AI',
-    desc: 'Intelligent analysis and plain-language answers on top of your organised data.',
-    dark: false,
-  },
-  {
-    to: '/iot',
-    name: 'Minchi IoT',
-    desc: 'Connected sensors and smart systems — cut waste, save energy, delight guests.',
-    dark: false,
-  },
-  {
-    to: '/pro',
-    name: 'Minchi Pro',
-    desc: 'Independent professionals — accounting, audit, tax, legal, HR and advisory.',
+    desc: 'Intelligence that helps you process, organize and understand your information.',
     dark: false,
   },
 ];
@@ -45,15 +28,15 @@ export default function SolutionCrossLinks() {
           </Reveal>
           <Reveal delay={1}>
             <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-              Five connected parts. One ecosystem.
+              Two parts. One platform.
             </h2>
           </Reveal>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2">
           {items.map((item, i) => {
             const active = pathname === item.to;
             return (
-              <Reveal key={item.to} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
+              <Reveal key={item.to} delay={(i + 1) as 1 | 2}>
                 <Link
                   to={item.to}
                   className={`group relative flex h-full flex-col rounded-3xl p-7 transition-all duration-500 hover:-translate-y-1 ${

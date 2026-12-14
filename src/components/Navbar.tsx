@@ -1,14 +1,11 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, ChevronDown, Building2, Sparkles, BadgeCheck, LayoutGrid, HandHeart, Users, Compass, HelpCircle, Info, Briefcase, Mail } from 'lucide-react';
+import { Menu, X, ArrowRight, ChevronDown, Building2, Sparkles, Users, Compass, HelpCircle, Info, Briefcase, Mail } from 'lucide-react';
 import Logo from './Logo';
 
 const solutions = [
-  { label: 'Minchi Business', to: '/business', icon: Building2, desc: 'The core product' },
-  { label: 'Minchi AI', to: '/ai', icon: Sparkles, desc: 'Intelligence supporting Minchi Business' },
-  { label: 'Minchi Pro', to: '/pro', icon: BadgeCheck, desc: 'Professionals, connected' },
-  { label: 'Minchi Apps', to: '/apps', icon: LayoutGrid, desc: 'Optional applications' },
-  { label: 'Minchi Operate', to: '/operate', icon: HandHeart, desc: 'Optional human-assisted service' },
+  { label: 'Minchi Business', to: '/business', icon: Building2, desc: 'Organize, maintain, understand, share' },
+  { label: 'Minchi AI', to: '/ai', icon: Sparkles, desc: 'Intelligence that supports your work' },
 ];
 
 interface NavGroup {
@@ -20,11 +17,11 @@ interface NavGroup {
 const groups: NavGroup[] = [
   {
     label: 'Discover',
-    paths: ['/serve', '/how-it-works'],
+    paths: ['/who-we-serve', '/serve', '/how-it-works'],
     items: [
-      { label: 'Individuals & Businesses', to: '/who-we-serve/individuals-businesses', icon: Users, desc: 'Organize, understand, prepare' },
-      { label: 'Professionals', to: '/who-we-serve/professionals', icon: Briefcase, desc: 'Connect your expertise' },
-      { label: 'How It Works', to: '/how-it-works', icon: Compass, desc: 'From organized info to readiness' },
+      { label: 'Individuals & Businesses', to: '/who-we-serve/individuals-businesses', icon: Users, desc: 'Your information, organized your way' },
+      { label: 'Professionals', to: '/who-we-serve/professionals', icon: Briefcase, desc: 'Better-organized client collaboration' },
+      { label: 'How It Works', to: '/how-it-works', icon: Compass, desc: 'Organize, maintain, understand, share' },
     ],
   },
   {
@@ -181,7 +178,7 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const isSolutionsActive = ['/apps', '/business', '/ai', '/iot', '/pro', '/operate'].some((p) =>
+  const isSolutionsActive = ['/business', '/ai'].some((p) =>
     location.pathname.startsWith(p)
   );
 
