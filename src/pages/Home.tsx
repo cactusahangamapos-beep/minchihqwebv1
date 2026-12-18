@@ -5,6 +5,8 @@ import Seo from '../components/Seo';
 import SolutionCrossLinks from '../components/SolutionCrossLinks';
 import DocumentCollection from '../components/DocumentCollection';
 import CheckAccounts from '../components/CheckAccounts';
+import ExploreInsights from '../components/ExploreInsights';
+import AskMinchi from '../components/AskMinchi';
 import { PartnershipScene } from '../components/SceneIllustrations';
 import { baseSchemas, webPageSchema, breadcrumbSchema } from '../lib/seo';
 
@@ -234,6 +236,12 @@ export default function Home() {
 
       {/* ===== Check Accounts ===== */}
       <CheckAccounts />
+
+      {/* ===== Explore Insights ===== */}
+      <ExploreInsights />
+
+      {/* ===== Ask Minchi ===== */}
+      <AskMinchi />
 
       {/* ===== Trusted by growing businesses ===== */}
       <section className="relative pb-20 lg:pb-28">
