@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -27,9 +28,155 @@ const monthlyBars = [
   { month: 'Jan', income: 72, expense: 44 },
 ];
 
+const REPLAY_MS = 7000;
+
+function PanelContent({ inView }: { inView: boolean }) {
+  const total = useCountUp(1108500, inView);
+
+  return (
+    <div className="relative">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-300">
+            Insights · illustrative
+          </p>
+          <p className="mt-3 font-display text-3xl font-bold tracking-tightest text-white tabular-nums">
+            LKR {total.toLocaleString('en-US')}
+          </p>
+          <p className="mt-1 text-xs text-navy-300">Total income this month, across your business</p>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white">
+          <span className="h-1.5 w-1.5 rounded-full bg-brand-yellow animate-pulse-soft" />
+          Sample view
+        </span>
+      </div>
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-200">
+            Income
+          </p>
+          <p className="mt-2 flex items-center gap-2 font-display text-xl font-bold text-white">
+            LKR 1.11M
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+              <ArrowUpRight className="h-3 w-3" />
+              12.4%
+            </span>
+          </p>
+        </div>
+        <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-200">
+            Expenses
+          </p>
+          <p className="mt-2 flex items-center gap-2 font-display text-xl font-bold text-white">
+            LKR 614K
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-navy-100">
+              <ArrowDownRight className="h-3 w-3" />
+              4.2%
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+        <div className="flex items-center justify-between">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-200">
+            Income vs expenses · last 6 months
+          </p>
+          <div className="flex items-center gap-3 text-[10px] text-navy-300">
+            <span className="flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" /> Income
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-navy-300" /> Expenses
+            </span>
+          </div>
+        </div>
+        <div className="mt-4 flex h-28 items-end gap-3">
+          {monthlyBars.map((m, i) => (
+            <div key={m.month} className="flex flex-1 flex-col items-center gap-2">
+              <div className="flex h-full w-full items-end justify-center gap-1">
+                <div
+                  className={`w-2.5 rounded-t-full bg-gradient-to-t from-brand-orange to-brand-yellow ${inView ? 'anim-bar' : ''}`}
+                  style={{ '--bar-h': `${m.income}%`, animationDelay: `${i * 90}ms` } as React.CSSProperties}
+                />
+                <div
+                  className={`w-2.5 rounded-t-full bg-white/20 ${inView ? 'anim-bar' : ''}`}
+                  style={{ '--bar-h': `${m.expense}%`, animationDelay: `${i * 90 + 120}ms` } as React.CSSProperties}
+                />
+              </div>
+              <span className="text-[10px] text-navy-300">{m.month}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-6 space-y-2.5">
+        {areaRows.map((a, i) => (
+          <Reveal key={a.name} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
+            <div className="rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-3">
+              <div className="flex items-center justify-between gap-3">
+                <span className="truncate text-sm font-semibold text-white">{a.name}</span>
+                <span className="flex shrink-0 items-center gap-2">
+                  <span className="font-display text-sm font-bold text-white">{a.value}</span>
+                  <span
+                    className={`text-[11px] font-semibold ${
+                      a.up ? 'text-emerald-300' : 'text-brand-yellow'
+                    }`}
+                  >
+                    {a.change}
+                  </span>
+                </span>
+              </div>
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className={`h-full rounded-full ${a.up ? 'gradient-brand' : 'bg-white/30'} ${inView ? 'fill-x' : ''}`}
+                  style={{ '--bar-w': a.width, animationDelay: `${300 + i * 120}ms` } as React.CSSProperties}
+                />
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="flex items-start gap-3 rounded-2xl bg-brand-orange/10 border border-brand-orange/25 p-4 transition-transform duration-500 hover:-translate-y-0.5">
+          <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow animate-pulse-soft" />
+          <div>
+            <p className="text-xs font-semibold text-white">Villa income is trending down</p>
+            <p className="mt-1 text-[11px] leading-snug text-navy-200">
+              November and December both fell compared with earlier months.
+            </p>
+          </div>
+        </div>
+        <div className="flex items-start gap-3 rounded-2xl bg-white/[0.04] border border-white/10 p-4 transition-transform duration-500 hover:-translate-y-0.5">
+          <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" />
+          <div>
+            <p className="text-xs font-semibold text-white">January is your strongest month</p>
+            <p className="mt-1 text-[11px] leading-snug text-navy-200">
+              Income grew for three months in a row across the group.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p className="mt-5 text-[11px] leading-snug text-navy-300">
+        Illustrative view with sample figures. Numbers shown are examples, not live data.
+      </p>
+    </div>
+  );
+}
+
 function InsightsVisual() {
   const { ref, inView } = useInView<HTMLDivElement>(0.25);
-  const total = useCountUp(1108500, inView);
+  const [cycle, setCycle] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => setCycle((c) => c + 1), REPLAY_MS);
+    return () => clearInterval(id);
+  }, [inView]);
 
   return (
     <div
@@ -37,136 +184,7 @@ function InsightsVisual() {
       className="relative rounded-3xl bg-navy-800 p-6 sm:p-8 shadow-[0_32px_80px_-32px_rgba(21,22,42,0.45)]"
     >
       <div className="absolute inset-0 grid-bg-navy opacity-30 rounded-3xl" aria-hidden />
-      <div className="relative">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-300">
-              Insights · illustrative
-            </p>
-            <p className="mt-3 font-display text-3xl font-bold tracking-tightest text-white tabular-nums">
-              LKR {total.toLocaleString('en-US')}
-            </p>
-            <p className="mt-1 text-xs text-navy-300">Total income this month, across your business</p>
-          </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-yellow animate-pulse-soft" />
-            Sample view
-          </span>
-        </div>
-
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-200">
-              Income
-            </p>
-            <p className="mt-2 flex items-center gap-2 font-display text-xl font-bold text-white">
-              LKR 1.11M
-              <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-                <ArrowUpRight className="h-3 w-3" />
-                12.4%
-              </span>
-            </p>
-          </div>
-          <div className="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-200">
-              Expenses
-            </p>
-            <p className="mt-2 flex items-center gap-2 font-display text-xl font-bold text-white">
-              LKR 614K
-              <span className="inline-flex items-center gap-0.5 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-navy-100">
-                <ArrowDownRight className="h-3 w-3" />
-                4.2%
-              </span>
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-6 rounded-2xl bg-white/[0.04] border border-white/10 p-4">
-          <div className="flex items-center justify-between">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-200">
-              Income vs expenses · last 6 months
-            </p>
-            <div className="flex items-center gap-3 text-[10px] text-navy-300">
-              <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" /> Income
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-navy-300" /> Expenses
-              </span>
-            </div>
-          </div>
-          <div className="mt-4 flex h-28 items-end gap-3">
-            {monthlyBars.map((m, i) => (
-              <div key={m.month} className="flex flex-1 flex-col items-center gap-2">
-                <div className="flex h-full w-full items-end justify-center gap-1">
-                  <div
-                    className={`w-2.5 rounded-t-full bg-gradient-to-t from-brand-orange to-brand-yellow ${inView ? 'anim-bar' : ''}`}
-                    style={{ '--bar-h': `${m.income}%`, animationDelay: `${i * 90}ms` } as React.CSSProperties}
-                  />
-                  <div
-                    className={`w-2.5 rounded-t-full bg-white/20 ${inView ? 'anim-bar' : ''}`}
-                    style={{ '--bar-h': `${m.expense}%`, animationDelay: `${i * 90 + 120}ms` } as React.CSSProperties}
-                  />
-                </div>
-                <span className="text-[10px] text-navy-300">{m.month}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-6 space-y-2.5">
-          {areaRows.map((a, i) => (
-            <Reveal key={a.name} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
-              <div className="rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-3">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="truncate text-sm font-semibold text-white">{a.name}</span>
-                  <span className="flex shrink-0 items-center gap-2">
-                    <span className="font-display text-sm font-bold text-white">{a.value}</span>
-                    <span
-                      className={`text-[11px] font-semibold ${
-                        a.up ? 'text-emerald-300' : 'text-brand-yellow'
-                      }`}
-                    >
-                      {a.change}
-                    </span>
-                  </span>
-                </div>
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                  <div
-                    className={`h-full rounded-full ${a.up ? 'gradient-brand' : 'bg-white/30'} ${inView ? 'fill-x' : ''}`}
-                    style={{ '--bar-w': a.width, animationDelay: `${300 + i * 120}ms` } as React.CSSProperties}
-                  />
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <div className="flex items-start gap-3 rounded-2xl bg-brand-orange/10 border border-brand-orange/25 p-4 transition-transform duration-500 hover:-translate-y-0.5">
-            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow animate-pulse-soft" />
-            <div>
-              <p className="text-xs font-semibold text-white">Villa income is trending down</p>
-              <p className="mt-1 text-[11px] leading-snug text-navy-200">
-                November and December both fell compared with earlier months.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3 rounded-2xl bg-white/[0.04] border border-white/10 p-4 transition-transform duration-500 hover:-translate-y-0.5">
-            <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" />
-            <div>
-              <p className="text-xs font-semibold text-white">January is your strongest month</p>
-              <p className="mt-1 text-[11px] leading-snug text-navy-200">
-                Income grew for three months in a row across the group.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <p className="mt-5 text-[11px] leading-snug text-navy-300">
-          Illustrative view with sample figures. Numbers shown are examples, not live data.
-        </p>
-      </div>
+      <PanelContent key={cycle} inView={inView} />
     </div>
   );
 }

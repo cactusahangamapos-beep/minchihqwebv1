@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Send } from 'lucide-react';
 import Reveal from './Reveal';
@@ -11,8 +12,18 @@ const suggested = [
   'Are there any important changes I should know about?',
 ];
 
+const REPLAY_MS = 6000;
+
 function ChatVisual() {
   const { ref, inView } = useInView<HTMLDivElement>(0.25);
+  const [cycle, setCycle] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => setCycle((c) => c + 1), REPLAY_MS);
+    return () => clearInterval(id);
+  }, [inView]);
 
   return (
     <div
@@ -20,7 +31,7 @@ function ChatVisual() {
       className="relative rounded-3xl bg-navy-800 p-6 sm:p-8 shadow-[0_32px_80px_-32px_rgba(21,22,42,0.45)]"
     >
       <div className="absolute inset-0 grid-bg-navy opacity-30 rounded-3xl" aria-hidden />
-      <div className="relative">
+      <div className="relative" key={cycle}>
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full gradient-brand">

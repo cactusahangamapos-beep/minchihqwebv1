@@ -26,11 +26,11 @@
 - **Explore Insights**: two-column, tinted background; insights panel with income across business areas, income-vs-expense trends (6 months), per-area performance bars, observation/alert cards; owner-understandable, not a BI tool.
 - **Ask Minchi**: white background for distinct identity; conversational UI, sample Q&A grounded in "information available in MinchiHQ", five suggested-question chips, message input.
 - Illustration system: shared primitives (sidebar/nav, tables/cards/charts, subtle borders/shadows, brand tokens); reusable `Reveal` and `Seo` components.
-- **Homepage graphics are animated** (user-directed):
-  - Hero: floating badge and MinchiHQ chip gently drift; phone mockup floats.
-  - Insights panel: total counts up from zero; monthly bars grow and per-area bars fill on scroll into view.
-  - Ask Minchi: conversational sequence — question appears, answer follows, chips and input fade in one by one.
-  - All animations respect `prefers-reduced-motion`; implemented via added animation utilities/hooks in the stylesheet.
+- **Homepage graphics are animated and loop** (user-directed):
+  - Hero: floating badge and MinchiHQ chip gently drift; phone mockup floats (continuous by design, unchanged).
+  - Insights panel: replays full sequence every ~7s — total counts up from zero, monthly bars grow, per-area bars fill.
+  - Ask Minchi: conversation replays every ~6s — question appears, answer follows, chips and input fade in one by one.
+  - Loops pause when the panel is offscreen; all animations disabled under `prefers-reduced-motion`.
 - Design tokens: white dominant, navy #15162A text, orange #FF5C1A + yellow #FFCB01 gradient used sparingly, generous whitespace, restrained card styling.
 - Responsive: two-column desktop, stacked mobile, no horizontal overflow.
 - Avoid: generic stock cards, robots/futuristic AI imagery, glow effects, text-heavy sections.
@@ -42,6 +42,7 @@
 - **APIs page route changed from `/solutions/apis` to `/apis`** — all links (navbar, footer, homepage, cross-links), the page's SEO/breadcrumb data, and sitemap updated.
 - CTAs route to existing pages: "Explore MinchiHQ" → How It Works; "Meet Minchi" → Minchi AI page.
 - Illustrations are components (no real screenshots) reusing the design system.
+- Insights and Ask Minchi animations converted from play-once to repeating loops per user request; hero drift intentionally left continuous.
 - Build and type check pass; no deployment without explicit authorization.
 
 ## Open questions & assumptions
@@ -49,4 +50,5 @@
 - Whether real product screenshots can replace component-based mockups later.
 - Full Accounts feature surface (beyond balance/summary where supported) to be confirmed.
 - Insights scope beyond the illustrative panel (exact metrics, areas, alerts) not yet confirmed against the real product.
+- Exact loop intervals (~7s insights, ~6s chat) not yet validated with the user; may need tuning.
 - No authentication requirements surfaced in this project so far.
