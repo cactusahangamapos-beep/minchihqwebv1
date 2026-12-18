@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Send } from 'lucide-react';
 import Reveal from './Reveal';
+import useInView from '../lib/useInView';
 
 const suggested = [
   'How is my business performing this month?',
@@ -11,8 +12,13 @@ const suggested = [
 ];
 
 function ChatVisual() {
+  const { ref, inView } = useInView<HTMLDivElement>(0.25);
+
   return (
-    <div className="relative rounded-3xl bg-navy-800 p-6 sm:p-8 shadow-[0_32px_80px_-32px_rgba(21,22,42,0.45)]">
+    <div
+      ref={ref}
+      className="relative rounded-3xl bg-navy-800 p-6 sm:p-8 shadow-[0_32px_80px_-32px_rgba(21,22,42,0.45)]"
+    >
       <div className="absolute inset-0 grid-bg-navy opacity-30 rounded-3xl" aria-hidden />
       <div className="relative">
         <div className="flex items-center justify-between gap-4">
@@ -32,14 +38,14 @@ function ChatVisual() {
         </div>
 
         <div className="mt-6 space-y-4">
-          <div className="flex justify-end">
+          <div className={`flex justify-end ${inView ? 'animate-chat-in' : 'opacity-0'}`}>
             <div className="max-w-[85%] rounded-2xl rounded-br-md bg-white/[0.08] border border-white/10 px-4 py-3">
               <p className="text-sm leading-relaxed text-white">
                 How is my business performing this month?
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-3">
+          <div className={`flex items-start gap-3 ${inView ? 'animate-chat-in' : 'opacity-0'}`} style={{ animationDelay: '600ms' }}>
             <span className="mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full gradient-brand">
               <img src="/Minchi_Logo.png" alt="" className="h-4 w-4 object-contain" aria-hidden="true" />
             </span>
@@ -62,10 +68,13 @@ function ChatVisual() {
             Try asking
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {suggested.map((q) => (
+            {suggested.map((q, i) => (
               <span
                 key={q}
-                className="cursor-default rounded-full bg-white/[0.06] border border-white/10 px-3.5 py-2 text-[11px] text-navy-100 transition-colors duration-300 hover:bg-white/[0.12]"
+                className={`cursor-default rounded-full bg-white/[0.06] border border-white/10 px-3.5 py-2 text-[11px] text-navy-100 transition-colors duration-300 hover:bg-white/[0.12] ${
+                  inView ? 'animate-chat-in' : 'opacity-0'
+                }`}
+                style={{ animationDelay: `${1100 + i * 120}ms` }}
               >
                 {q}
               </span>
@@ -73,7 +82,7 @@ function ChatVisual() {
           </div>
         </div>
 
-        <div className="mt-6 flex items-center gap-3 rounded-full bg-white/[0.06] border border-white/10 px-4 py-3">
+        <div className={`mt-6 flex items-center gap-3 rounded-full bg-white/[0.06] border border-white/10 px-4 py-3 ${inView ? 'animate-chat-in' : 'opacity-0'}`} style={{ animationDelay: '1750ms' }}>
           <span className="flex-1 select-none text-sm text-navy-300">
             Ask a question about your business…
           </span>

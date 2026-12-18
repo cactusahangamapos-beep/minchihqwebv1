@@ -8,6 +8,8 @@ import {
   TriangleAlert,
 } from 'lucide-react';
 import Reveal from './Reveal';
+import useInView from '../lib/useInView';
+import useCountUp from '../lib/useCountUp';
 
 const areaRows = [
   { name: 'Restaurant', value: 'LKR 486,000', change: '+12.4%', up: true, width: '92%' },
@@ -26,8 +28,14 @@ const monthlyBars = [
 ];
 
 function InsightsVisual() {
+  const { ref, inView } = useInView<HTMLDivElement>(0.25);
+  const total = useCountUp(1108500, inView);
+
   return (
-    <div className="relative rounded-3xl bg-navy-800 p-6 sm:p-8 shadow-[0_32px_80px_-32px_rgba(21,22,42,0.45)]">
+    <div
+      ref={ref}
+      className="relative rounded-3xl bg-navy-800 p-6 sm:p-8 shadow-[0_32px_80px_-32px_rgba(21,22,42,0.45)]"
+    >
       <div className="absolute inset-0 grid-bg-navy opacity-30 rounded-3xl" aria-hidden />
       <div className="relative">
         <div className="flex items-start justify-between gap-4">
@@ -35,8 +43,8 @@ function InsightsVisual() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-300">
               Insights · illustrative
             </p>
-            <p className="mt-3 font-display text-3xl font-bold tracking-tightest text-white">
-              LKR 1,108,500
+            <p className="mt-3 font-display text-3xl font-bold tracking-tightest text-white tabular-nums">
+              LKR {total.toLocaleString('en-US')}
             </p>
             <p className="mt-1 text-xs text-navy-300">Total income this month, across your business</p>
           </div>
@@ -88,16 +96,16 @@ function InsightsVisual() {
             </div>
           </div>
           <div className="mt-4 flex h-28 items-end gap-3">
-            {monthlyBars.map((m) => (
+            {monthlyBars.map((m, i) => (
               <div key={m.month} className="flex flex-1 flex-col items-center gap-2">
                 <div className="flex h-full w-full items-end justify-center gap-1">
                   <div
-                    className="w-2.5 rounded-t-full bg-gradient-to-t from-brand-orange to-brand-yellow"
-                    style={{ height: `${m.income}%` }}
+                    className={`w-2.5 rounded-t-full bg-gradient-to-t from-brand-orange to-brand-yellow ${inView ? 'anim-bar' : ''}`}
+                    style={{ '--bar-h': `${m.income}%`, animationDelay: `${i * 90}ms` } as React.CSSProperties}
                   />
                   <div
-                    className="w-2.5 rounded-t-full bg-white/20"
-                    style={{ height: `${m.expense}%` }}
+                    className={`w-2.5 rounded-t-full bg-white/20 ${inView ? 'anim-bar' : ''}`}
+                    style={{ '--bar-h': `${m.expense}%`, animationDelay: `${i * 90 + 120}ms` } as React.CSSProperties}
                   />
                 </div>
                 <span className="text-[10px] text-navy-300">{m.month}</span>
@@ -125,8 +133,8 @@ function InsightsVisual() {
                 </div>
                 <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                   <div
-                    className={`h-full rounded-full ${a.up ? 'gradient-brand' : 'bg-white/30'}`}
-                    style={{ width: a.width }}
+                    className={`h-full rounded-full ${a.up ? 'gradient-brand' : 'bg-white/30'} ${inView ? 'fill-x' : ''}`}
+                    style={{ '--bar-w': a.width, animationDelay: `${300 + i * 120}ms` } as React.CSSProperties}
                   />
                 </div>
               </div>
@@ -135,8 +143,8 @@ function InsightsVisual() {
         </div>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <div className="flex items-start gap-3 rounded-2xl bg-brand-orange/10 border border-brand-orange/25 p-4">
-            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" />
+          <div className="flex items-start gap-3 rounded-2xl bg-brand-orange/10 border border-brand-orange/25 p-4 transition-transform duration-500 hover:-translate-y-0.5">
+            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow animate-pulse-soft" />
             <div>
               <p className="text-xs font-semibold text-white">Villa income is trending down</p>
               <p className="mt-1 text-[11px] leading-snug text-navy-200">
@@ -144,7 +152,7 @@ function InsightsVisual() {
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-3 rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+          <div className="flex items-start gap-3 rounded-2xl bg-white/[0.04] border border-white/10 p-4 transition-transform duration-500 hover:-translate-y-0.5">
             <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-brand-yellow" />
             <div>
               <p className="text-xs font-semibold text-white">January is your strongest month</p>
